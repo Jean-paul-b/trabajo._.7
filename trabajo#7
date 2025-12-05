@@ -1,0 +1,43 @@
+public class App {
+
+    public static void main(String[] args) {
+
+        Biblioteca b = new Biblioteca();
+
+        // 1. Crear usuarios y admin
+        Usuario u1 = new Usuario("Carlos", "carlos@mail.com", 1);
+        Usuario u2 = new Usuario("Ana", "ana@mail.com", 2);
+        Admin admin = new Admin("Luis", "admin@mail.com", 3);
+
+        // 2. Registrar usuarios
+        b.registrarUsuario(u1);
+        b.registrarUsuario(u2);
+
+        // 3. Añadir libros
+        b.agregarLibro(new Libro("El Quijote", "Cervantes", 1605));
+        b.agregarLibro(new Libro("1984", "Orwell", 1949));
+        b.agregarLibro(new Libro("La Odisea", "Homero", -800)); // Esto generará error
+        b.agregarLibro(new Libro("Clean Code", "Robert Martin", 2008));
+        b.agregarLibro(new Libro("IT", "Stephen King", 1986));
+
+        // 4. Prestar libro
+        b.prestarLibro(1, "1984");
+
+        // 5. Listar préstamos
+        b.listarPrestamos();
+
+        // 6. Polimorfismo
+        Persona p1 = new Usuario("Mario", "mario@mail.com", 3);
+        Persona p2 = new Admin("Sofia", "sofia@mail.com", 4);
+
+        System.out.println(p1.mostrarTipo());
+        System.out.println(p2.mostrarTipo());
+
+        // 7. Validación fallida (correo sin @)
+        try {
+            Usuario u3 = new Usuario("Pedro", "correo-invalido", 4);
+        } catch (Exception e) {
+            System.out.println("ERROR: " + e.getMessage());
+        }
+    }
+}
